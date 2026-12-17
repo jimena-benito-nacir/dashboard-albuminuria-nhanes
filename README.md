@@ -28,11 +28,11 @@ Fuente: [NHANES 2017-2018 – CDC / NCHS](https://wwwn.cdc.gov/nchs/nhanes/conti
 
 | Tabla | Contenido | Variables utilizadas |
 |-------|-----------|----------------------|
-| `DEMO_J` | Demográficos | `SEQN`, edad (`RIDAGEYR`), sexo (`RIAGENDR`), relación ingreso familiar/pobreza (`INDFMPIR`) |
-| `ALB_CR_J` | Albúmina y creatinina en orina | `SEQN`, albúmina, creatinina, RAC (`URDACT`) |
-| `GHB_J` | Hemoglobina glicosilada | `SEQN`, HbA1c (`LBXGH`) |
+| `DEMO_J` | Demográficos | `SEQN` (participante), edad (`RIDAGEYR`), sexo (`RIAGENDR`), relación ingreso familiar/pobreza (`INDFMPIR`) |
+| `ALB_CR_J` | Albúmina y creatinina en orina | `SEQN` (participante), albúmina, creatinina, RAC (`URDACT`) |
+| `GHB_J` | Hemoglobina glicosilada | `SEQN` (participante), HbA1c (`LBXGH`) |
 
-Las tres tablas se vinculan por **`SEQN`** (número de participante).
+Las tres tablas se vinculan por **`SEQN`** (número de participante), que en Power Query renombré como **`N°Participante`**.
 
 **Población analizada:** adultos ≥18 años con RAC y HbA1c disponibles → **n = 5.169**.
 
@@ -54,7 +54,7 @@ Los archivos originales están en formato SAS Transport (`.xpt`). Los convertí 
   - **Nivel de ingreso** (según `INDFMPIR`): <1,3 Bajo · 1,3-3,49 Medio · ≥3,5 Alto · sin dato.
 
 ### 3. Modelo de datos
-Esquema en estrella con `DEMO_J` en el centro y relaciones **1:1** por `SEQN` hacia `ALB_CR_J` y `GHB_J`.
+Esquema en estrella con `DEMO_J` en el centro y relaciones **1:1** por `N°Participante` (`SEQN`) hacia `ALB_CR_J` y `GHB_J`.
 
 ### 4. DAX
 Columnas calculadas, medidas y consultas de verificación → [`dax/`](dax/).
