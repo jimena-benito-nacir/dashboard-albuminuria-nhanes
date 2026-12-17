@@ -32,7 +32,7 @@ Fuente: [NHANES 2017-2018 – CDC / NCHS](https://wwwn.cdc.gov/nchs/nhanes/conti
 | `ALB_CR_J` | Albúmina y creatinina en orina | `SEQN` (participante), albúmina, creatinina, RAC (`URDACT`) |
 | `GHB_J` | Hemoglobina glicosilada | `SEQN` (participante), HbA1c (`LBXGH`) |
 
-El detalle de cada variable (códigos, unidades y faltantes), las columnas calculadas y las reglas de limpieza paso a paso están en [`docs/Metadatos_NHANES_Albuminuria.xlsx`](docs/Metadatos_NHANES_Albuminuria.xlsx). Datos descargados el 22/11/2026.
+Los metadatos de las variables originales, tal como se descargaron de NHANES (códigos, unidades y faltantes), están en [`docs/Metadatos_NHANES_Albuminuria.xlsx`](docs/Metadatos_NHANES_Albuminuria.xlsx). Datos descargados el 22/11/2026. Las transformaciones quedaron registradas en Power Query (ver Proceso).
 
 Las tres tablas se vinculan por **`SEQN`** (número de participante), que en Power Query renombré como **`N°Participante`**.
 
@@ -120,7 +120,7 @@ DIVIDE([ParticipantesRAC30], [CantidadDeParticipantes])
 ├── Dashboard_NHANES.pbix        # Archivo de Power BI
 ├── Dashboard_NHANES.pdf         # Versión estática del tablero
 ├── docs/
-│   └── Metadatos_NHANES_Albuminuria.xlsx   # Ficha, diccionario de variables y reglas de limpieza
+│   └── Metadatos_NHANES_Albuminuria.xlsx   # Metadatos de los datos originales de NHANES
 ├── scripts/
 │   └── convertir_xpt_a_csv.py   # Conversión .xpt → .csv
 ├── dax/
