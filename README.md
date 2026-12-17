@@ -32,6 +32,8 @@ Fuente: [NHANES 2017-2018 – CDC / NCHS](https://wwwn.cdc.gov/nchs/nhanes/conti
 | `ALB_CR_J` | Albúmina y creatinina en orina | `SEQN` (participante), albúmina, creatinina, RAC (`URDACT`) |
 | `GHB_J` | Hemoglobina glicosilada | `SEQN` (participante), HbA1c (`LBXGH`) |
 
+El detalle de cada variable (códigos, unidades y faltantes), las columnas calculadas y las reglas de limpieza paso a paso están en [`docs/Metadatos_NHANES_Albuminuria.xlsx`](docs/Metadatos_NHANES_Albuminuria.xlsx). Datos descargados el 22/11/2026.
+
 Las tres tablas se vinculan por **`SEQN`** (número de participante), que en Power Query renombré como **`N°Participante`**.
 
 **Población analizada:** adultos ≥18 años con RAC y HbA1c disponibles → **n = 5.169**.
@@ -108,6 +110,7 @@ DIVIDE([ParticipantesRAC30], [CantidadDeParticipantes])
 
 - Análisis **descriptivo y transversal**, sin ponderación muestral: los porcentajes describen la muestra, no estiman prevalencias poblacionales.
 - No permite establecer **relaciones causales** ni realizar **diagnósticos**. La clasificación KDIGO requiere confirmación en el tiempo, y aquí se usa una única medición.
+- No se excluyeron las participantes embarazadas (47 en la población final); el embarazo puede modificar la excreción urinaria de albúmina.
 
 ---
 
@@ -116,6 +119,8 @@ DIVIDE([ParticipantesRAC30], [CantidadDeParticipantes])
 ```
 ├── Dashboard_NHANES.pbix        # Archivo de Power BI
 ├── Dashboard_NHANES.pdf         # Versión estática del tablero
+├── docs/
+│   └── Metadatos_NHANES_Albuminuria.xlsx   # Ficha, diccionario de variables y reglas de limpieza
 ├── scripts/
 │   └── convertir_xpt_a_csv.py   # Conversión .xpt → .csv
 ├── dax/
