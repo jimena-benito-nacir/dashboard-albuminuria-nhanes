@@ -2,7 +2,7 @@
 
 Dashboard descriptivo que explora la **relación albúmina/creatinina en orina (RAC)** en adultos de la encuesta **NHANES 2017-2018**, según **HbA1c**, **edad**, **sexo** y **nivel de ingresos**.
 
-Es mi primer tablero en Power BI. Lo desarrollé como actividad de repaso de un curso de Inteligencia de Negocio, adaptando la consigna original (ventas de productos) a datos de mi área profesional, la bioquímica clínica.
+Es mi primer tablero en Power BI. Lo desarrollé como actividad de repaso del curso **Power BI** de **UADE Business School** (21 horas, noviembre de 2026), adaptando la consigna original (ventas de productos) a datos de mi área profesional, la bioquímica clínica.
 
 ![Dashboard](img/dashboard.png)
 
