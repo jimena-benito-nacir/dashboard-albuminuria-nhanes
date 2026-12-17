@@ -133,4 +133,4 @@ Power BI Desktop · Power Query (M) · DAX · Python (pandas)
 ## 👩‍🔬 Autora
 
 **María Jimena Benito Nacir**, bioquímica.
-[LinkedIn](https://www.linkedin.com/in/TU-USUARIO)
+[LinkedIn](https://www.linkedin.com/in/maria-jimena-benito-nacir)
