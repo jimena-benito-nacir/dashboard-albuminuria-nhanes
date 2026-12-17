@@ -81,6 +81,7 @@ DIVIDE([ParticipantesRAC30], [CantidadDeParticipantes])
 
 ### 5. Diseño
 - Una sola página, leída en patrón Z: indicadores → distribución → comparaciones → observaciones.
+- Misma escala (0-40 %) en los gráficos de HbA1c e ingresos, que muestran la misma medida, para no distorsionar la comparación.
 - Colores consistentes por categoría KDIGO (A3 en naranja en todos los visuales).
 - Atributos preatentivos: línea de referencia en 30 mg/g, "Sin Datos" en gris y la categoría HbA1c ≥6,5 % destacada.
 - Escala logarítmica en el gráfico de dispersión, por la amplia dispersión de los valores de RAC.
