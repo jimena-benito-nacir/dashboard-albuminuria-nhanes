@@ -1,0 +1,13 @@
+// ===== Medidas (tabla DEMO_J) =====
+
+CantidadDeParticipantes = COUNTROWS(DEMO_J)
+
+ParticipantesRAC30 =
+CALCULATE([CantidadDeParticipantes], ALB_CR_J[RelacionAlbumina/CreatininaRAC] >= 30)
+
+PorcentajeRAC30 =
+// Proporción de participantes con RAC >= 30 mg/g sobre el total de la población
+DIVIDE([ParticipantesRAC30], [CantidadDeParticipantes])
+
+// Versión en texto para la tarjeta (evita la abreviatura "mil")
+ParticipanteTexto = FORMAT([CantidadDeParticipantes], "#,0")

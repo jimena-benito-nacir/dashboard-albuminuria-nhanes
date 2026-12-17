@@ -1,0 +1,24 @@
+// ===== Consultas DAX de verificación (Vista de consultas DAX) =====
+
+// Verificación: participantes y % RAC >= 30 mg/g por sexo y grupo de edad
+EVALUATE
+SUMMARIZECOLUMNS(
+    DEMO_J[Sexo],
+    DEMO_J[GrupoDeEdad],
+    "Participantes", [CantidadDeParticipantes],
+    "Con RAC ≥30", [ParticipantesRAC30],
+    "% RAC ≥30", IF(NOT ISBLANK([PorcentajeRAC30]), FORMAT([PorcentajeRAC30], "0.0%"))
+)
+ORDER BY DEMO_J[Sexo], DEMO_J[GrupoDeEdad]
+
+
+// Verificación: participantes y % RAC >= 30 mg/g por nivel de ingreso
+EVALUATE
+SUMMARIZECOLUMNS(
+    DEMO_J[NivelDeIngreso],
+    DEMO_J[OrdenIngreso],
+    "Participantes", [CantidadDeParticipantes],
+    "Con RAC ≥30", [ParticipantesRAC30],
+    "% RAC ≥30", IF(NOT ISBLANK([PorcentajeRAC30]), FORMAT([PorcentajeRAC30], "0.0%"))
+)
+ORDER BY DEMO_J[OrdenIngreso]
