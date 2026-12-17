@@ -41,7 +41,15 @@ Las tres tablas se vinculan por **`SEQN`** (número de participante), que en Pow
 ## ⚙️ Proceso
 
 ### 1. Conversión de archivos (Python)
-Los archivos originales están en formato SAS Transport (`.xpt`). Los convertí a `.csv` con pandas → [`scripts/convertir_xpt_a_csv.py`](scripts/convertir_xpt_a_csv.py).
+Los archivos originales están en formato SAS Transport (`.xpt`), que Power BI no puede leer directamente. Por eso usé **Python** (pandas, en VS Code con Jupyter) para leerlos y convertirlos a `.csv` antes de importarlos en Power BI → [`scripts/convertir_xpt_a_csv.py`](scripts/convertir_xpt_a_csv.py).
+
+```python
+import pandas as pd
+
+for nombre in ["DEMO_J", "ALB_CR_J", "GHB_J"]:
+    df = pd.read_sas(f"{nombre}.xpt", format="xport")
+    df.to_csv(f"{nombre}.csv", index=False)
+```
 
 ### 2. Preparación en Power Query
 - Configuración regional **Inglés (EE. UU.)** al importar, para interpretar correctamente los decimales.
